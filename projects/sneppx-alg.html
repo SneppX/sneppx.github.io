@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Technical overview, installation, implementation notes, and current limitations for SneppX-ALG.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>SneppX-ALG — Project overview — SneppX</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> PROJECT / MACHINE LEARNING</p>
+          <h1>SneppX-ALG<br><span>Native machine-learning systems.</span></h1>
+          <p class="project-detail-lede">An experimental machine-learning framework with a native C/C++ core and Python APIs for tensor operations, automatic differentiation, neural-network components, and model utilities.</p>
+          <div class="project-detail-meta">
+            <span><strong>Maturity</strong> Alpha</span>
+            <span><strong>Core languages</strong> C11 · C++20 · Python</span>
+            <span><strong>License</strong> MIT OR Apache-2.0</span>
+          </div>
+          <div class="project-detail-actions">
+            <a href="https://github.com/SneppX/sneppx-alg" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <a href="https://sneppx.github.io/sneppx-alg/latest/" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+            <a href="https://github.com/SneppX/sneppx-alg/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="overview">
+              <p class="eyebrow">01 / OVERVIEW</p>
+              <h2>What it provides</h2>
+              <p>SneppX-ALG combines a native implementation with Python-facing APIs. Its documented scope includes tensor operations, reverse-mode automatic differentiation, neural-network modules, loss functions, optimizers, and model utilities. A standard Python installation can use the NumPy-backed implementation; optional native extensions and accelerator build options are separate paths.</p>
+              <p>The project is intended for developers who want to inspect, study, extend, and test a machine-learning stack. Its Alpha status matters: API coverage, numerical behavior, and backend validation vary by component.</p>
+            </section>
+
+            <section class="project-detail-section" id="install">
+              <p class="eyebrow">02 / INSTALLATION</p>
+              <h2>Install the Python package</h2>
+              <p>Install the published distribution with Python's package installer:</p>
+              <pre class="project-code"><code>python -m pip install sneppx-alg</code></pre>
+              <p>To install from a source checkout, use the canonical Python binding distribution:</p>
+              <pre class="project-code"><code>python -m pip install ./bindings/python</code></pre>
+              <p>For native development, the repository documents CMake 3.16 or newer, a C11/C++20 toolchain, and Python for the bindings. CUDA and other optional backends are not required for a basic CPU build.</p>
+              <pre class="project-code"><code>cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure</code></pre>
+            </section>
+
+            <section class="project-detail-section" id="example">
+              <p class="eyebrow">03 / QUICK EXAMPLE</p>
+              <h2>Tensor operations and autograd</h2>
+              <p>The upstream README documents this small forward and backward pass:</p>
+              <pre class="project-code"><code>import numpy as np
+from SneppX_ALG import Tensor
+
+x = Tensor(np.array([[1.0, 2.0], [3.0, 4.0]], dtype=np.float32), requires_grad=True)
+w = Tensor(np.array([[1.0], [0.5]], dtype=np.float32), requires_grad=True)
+
+loss = (x @ w).relu().sum()
+loss.backward()
+
+print(loss.item())
+print(w.grad.numpy().ravel())</code></pre>
+              <p>Use the upstream getting-started guide for a complete training example and current API details.</p>
+            </section>
+
+            <section class="project-detail-section" id="implementation">
+              <p class="eyebrow">04 / IMPLEMENTATION</p>
+              <h2>Repository components</h2>
+              <ul>
+                <li><strong>Tensor and autograd APIs:</strong> Python tensor operations, reverse-mode differentiation, neural-network modules, losses, and optimizers.</li>
+                <li><strong>Native implementation:</strong> C11/C++20 core libraries with optional native extensions and accelerator build options.</li>
+                <li><strong>Model utilities:</strong> architecture configuration, conversion, and quantization tooling; some pretrained-weight and backend paths remain incomplete or experimental.</li>
+                <li><strong>Developer tooling:</strong> dependency-light source telemetry and documentation checks.</li>
+                <li><strong>Interactive documentation:</strong> browser-based visualizers for autograd, matrix multiplication, convolution, optimizers, and losses.</li>
+              </ul>
+            </section>
+
+            <section class="project-detail-section" id="limitations">
+              <p class="eyebrow">05 / CURRENT LIMITATIONS</p>
+              <h2>What is not established</h2>
+              <ul>
+                <li>SneppX-ALG is not a drop-in replacement for PyTorch or TensorFlow.</li>
+                <li>Feature coverage and numerical behavior are still being validated across components and backends.</li>
+                <li>The distributed package documents single-process execution and local dataset-index partitioning. Multi-rank process groups, collectives, FSDP/ZeRO training, and multi-node execution are not validated end-to-end.</li>
+                <li>Some pretrained-weight loading and quantization/backend paths remain incomplete or experimental.</li>
+                <li>Experimental security-related components are not independently audited or certified and must not be treated as production security boundaries.</li>
+              </ul>
+            </section>
+
+            <section class="project-detail-section" id="license">
+              <p class="eyebrow">06 / LICENSING</p>
+              <h2>Software and documentation terms</h2>
+              <p>The software is offered under either MIT or Apache-2.0, at the recipient's choice. Eligible project-authored documentation prose and explanatory diagrams use CC BY 4.0 under the documented exclusions. Third-party components and brand assets retain their separately stated terms.</p>
+              <p>Read the upstream licensing policy before redistributing code, documentation, or assets.</p>
+            </section>
+          </div>
+
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Project page sections">
+              <a href="#overview">Overview</a>
+              <a href="#install">Installation</a>
+              <a href="#example">Quick example</a>
+              <a href="#implementation">Implementation</a>
+              <a href="#limitations">Limitations</a>
+              <a href="#license">Licensing</a>
+            </nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Project resources">
+              <a href="https://github.com/SneppX/sneppx-alg" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+              <a href="https://sneppx.github.io/sneppx-alg/latest/" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+              <a href="https://github.com/SneppX/sneppx-alg/releases" target="_blank" rel="noopener noreferrer">Release history ↗</a>
+              <a href="https://github.com/SneppX/sneppx-alg/blob/main/LICENSES.md" target="_blank" rel="noopener noreferrer">License details ↗</a>
+              <a href="https://github.com/SneppX/sneppx-alg/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy ↗</a>
+            </nav>
+            <p>Content reviewed against the upstream README and linked project documentation on 18 December 2026. The repository remains authoritative for current implementation details.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>
