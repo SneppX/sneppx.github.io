@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Technical overview, installation, commands, interoperability, and current limitations for VSTodo.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>VSTodo — Project overview — SneppX</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> PROJECT / DEVELOPER TOOLS</p>
+          <h1>VSTodo<br><span>An independent version-control system.</span></h1>
+          <p class="project-detail-lede">VSTodo is an independently implemented version-control system written in Go. It implements version-control fundamentals and Git-compatible object formats, with an initial HTTP remote transport.</p>
+          <div class="project-detail-meta">
+            <span><strong>Status</strong> In development</span>
+            <span><strong>Language</strong> Go</span>
+            <span><strong>License</strong> Apache-2.0</span>
+          </div>
+          <div class="project-detail-actions">
+            <a href="https://github.com/SneppX/vstodo" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <a href="https://sneppx.github.io/vstodo/docs.html" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+            <a href="https://github.com/SneppX/vstodo/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="overview">
+              <p class="eyebrow">01 / OVERVIEW</p>
+              <h2>What it provides</h2>
+              <p>VSTodo is built from the ground up in Go rather than wrapping the Git executable. Its repository documents its own version-control implementation, Git-compatible object formats and SHA-1 object hashing, local repository operations, and an initial HTTP smart-transport implementation.</p>
+              <p>The project also includes a native installer CLI for user-scoped installation, upgrade, repair, verification, and uninstall. VSTodo is under active development; its local command coverage and Git interoperability are not equivalent to complete Git compatibility.</p>
+            </section>
+
+            <section class="project-detail-section" id="install">
+              <p class="eyebrow">02 / INSTALLATION</p>
+              <h2>Install a release</h2>
+              <p>Download an installer or portable archive for your platform from the official GitHub releases. Available formats documented by the project include Windows EXE/MSI and ZIP, Linux DEB/RPM/APK/Arch/TAR.GZ, and macOS PKG/DMG/TAR.GZ packages for the listed architectures.</p>
+              <p>Use the release's checksum manifest and provenance bundle where supplied. Newer releases include Sigstore-signed SLSA provenance; older releases may not. The project notes that these attestations do not provide Windows Authenticode signing or Apple Developer ID signing and notarization.</p>
+              <div class="project-detail-actions">
+                <a href="https://github.com/SneppX/vstodo/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a>
+                <a href="https://sneppx.github.io/vstodo/download.html" target="_blank" rel="noopener noreferrer">Download guide ↗</a>
+              </div>
+            </section>
+
+            <section class="project-detail-section" id="quickstart">
+              <p class="eyebrow">03 / QUICK START</p>
+              <h2>Create a local repository</h2>
+              <p>From a project directory, initialize a repository, stage a file, commit it, and inspect the resulting state:</p>
+              <pre class="project-code"><code>vstodo init
+vstodo add README.md
+vstodo commit -m "Initial commit"
+vstodo status
+vstodo log</code></pre>
+              <p>Use <code>vstodo --help</code> or <code>vstodo help status</code> for command-specific help. The upstream documentation contains the full command reference and current syntax.</p>
+            </section>
+
+            <section class="project-detail-section" id="capabilities">
+              <p class="eyebrow">04 / CAPABILITIES</p>
+              <h2>Implemented command areas</h2>
+              <ul>
+                <li><strong>Local repository operations:</strong> initialization, staging, commits, status, history, branches, checkout, diff, show, merge, and rebase.</li>
+                <li><strong>History and maintenance:</strong> tags, reset, stash, cherry-pick, notes, blame, garbage collection, worktrees, bundles, and repository integrity checks.</li>
+                <li><strong>Remote operations:</strong> HTTP smart-transport reference discovery, clone, fetch, push, and pull for supported paths.</li>
+                <li><strong>Installer:</strong> user-scoped install, upgrade, repair, verification, and uninstall through the standalone installer.</li>
+                <li><strong>Release verification:</strong> checksum validation and Sigstore provenance verification for releases that include attestations.</li>
+              </ul>
+            </section>
+
+            <section class="project-detail-section" id="boundaries">
+              <p class="eyebrow">05 / COMPATIBILITY AND SAFETY</p>
+              <h2>Know the current boundaries</h2>
+              <ul>
+                <li>VSTodo is not yet a complete drop-in replacement for Git. Git protocol coverage and interoperability testing remain active work.</li>
+                <li>The HTTP transport does not implement every Git smart-protocol capability; remote behavior should be tested against disposable repositories before use with important data.</li>
+                <li>Working-tree symbolic links are not staged as Git-compatible symlink entries. The current policy avoids traversing symlink targets and rejects symlink paths during staging and path resolution.</li>
+                <li>Keep independent backups. Do not assume every Git extension, hosting provider, or repository layout is supported.</li>
+                <li>Release attestations verify workflow identity and build provenance; they are not operating-system code-signing or notarization certificates.</li>
+              </ul>
+            </section>
+
+            <section class="project-detail-section" id="build">
+              <p class="eyebrow">06 / DEVELOPMENT</p>
+              <h2>Build and test from source</h2>
+              <p>Use the Go toolchain version declared in the repository's <code>go.mod</code>:</p>
+              <pre class="project-code"><code>go test ./...
+go build -o vstodo .
+go build -o vstodo-installer ./cmd/vstodo-installer</code></pre>
+              <p>Read the contribution guidelines before opening changes.</p>
+            </section>
+
+            <section class="project-detail-section" id="license">
+              <p class="eyebrow">07 / LICENSING</p>
+              <h2>Apache License 2.0</h2>
+              <p>The VSTodo repository identifies Apache-2.0 as its software license. Consult the license file in the source repository for the complete terms.</p>
+            </section>
+          </div>
+
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Project page sections">
+              <a href="#overview">Overview</a>
+              <a href="#install">Installation</a>
+              <a href="#quickstart">Quick start</a>
+              <a href="#capabilities">Capabilities</a>
+              <a href="#boundaries">Compatibility</a>
+              <a href="#build">Build from source</a>
+              <a href="#license">Licensing</a>
+            </nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Project resources">
+              <a href="https://github.com/SneppX/vstodo" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+              <a href="https://sneppx.github.io/vstodo/docs.html" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+              <a href="https://github.com/SneppX/vstodo/releases" target="_blank" rel="noopener noreferrer">Release history ↗</a>
+              <a href="https://github.com/SneppX/vstodo/blob/main/docs/COMMANDS.md" target="_blank" rel="noopener noreferrer">Command reference ↗</a>
+              <a href="https://github.com/SneppX/vstodo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy ↗</a>
+            </nav>
+            <p>Content reviewed against the upstream README and live documentation on 18 December 2026. The repository remains authoritative for current implementation details.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>
