@@ -112,7 +112,7 @@ test("unapproved organization artwork is not presented as official branding", ()
 
 test("every public repository resolves to an evidence-based detail page", () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/repositories.json"), "utf8"));
-  assert.equal(catalog.repositories.length, 6);
+  assert.equal(catalog.repositories.length, 7);
   for (const item of catalog.repositories) {
     const pathname = new URL(item.details).pathname;
     const pagePath = path.join(root, pathname.replace(/^\/+/, ""));
