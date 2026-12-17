@@ -53,9 +53,17 @@
       source.rel = "noopener noreferrer";
       links.append(source);
     }
+    const detailsUrl = safeLink(repository.details);
+    if (detailsUrl) {
+      const details = element("a", "", "Project overview");
+      details.href = detailsUrl;
+      details.target = "_blank";
+      details.rel = "noopener noreferrer";
+      links.append(details);
+    }
     const docsUrl = safeLink(repository.documentation);
     if (docsUrl) {
-      const docs = element("a", "", "Documentation / details");
+      const docs = element("a", "", "Documentation");
       docs.href = docsUrl;
       docs.target = "_blank";
       docs.rel = "noopener noreferrer";
