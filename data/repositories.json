@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "organization": "SneppX",
+  "source": "https://api.github.com/orgs/SneppX/repos?type=public",
+  "policy": "Only public organization repositories are included. Private repositories are never published in this catalog.",
+  "repositories": [
+    {
+      "name": "SneppX-ALG",
+      "slug": "sneppx-alg",
+      "kind": "software",
+      "category": "Machine learning",
+      "description": "An experimental machine-learning framework with a native C/C++ core and Python APIs for tensor operations, automatic differentiation, neural-network components, and model utilities.",
+      "maturity": "Alpha",
+      "repository": "https://github.com/SneppX/sneppx-alg",
+      "documentation": "https://sneppx.github.io/sneppx-alg/latest/",
+      "evidence": "README.md on main; reviewed 2026-12-18"
+    },
+    {
+      "name": "VSTodo",
+      "slug": "vstodo",
+      "kind": "software",
+      "category": "Developer tools",
+      "description": "An independently implemented version-control system in Go with Git-compatible object formats, an initial HTTP remote transport, and a user-scoped installer.",
+      "maturity": "In development",
+      "repository": "https://github.com/SneppX/vstodo",
+      "documentation": "https://sneppx.github.io/vstodo/docs.html",
+      "evidence": "README.md on main; reviewed 2026-12-18"
+    },
+    {
+      "name": "Skills for All AI",
+      "slug": "SFAA",
+      "kind": "software",
+      "category": "Engineering knowledge",
+      "description": "An open catalog of reusable engineering skill definitions and specialist agent profiles, with an offline Python SDK, CLI, static catalog website, and read-only MCP server.",
+      "maturity": "Experimental",
+      "repository": "https://github.com/SneppX/SFAA",
+      "documentation": "https://sneppx.github.io/SFAA/",
+      "evidence": "README.md on main; reviewed 2026-12-18"
+    },
+    {
+      "name": "SneppXOV",
+      "slug": "sneppxov",
+      "kind": "organization-resource",
+      "category": "Organization website",
+      "description": "The existing SneppX organization website, containing project information, developer resources, community guidance, updates, and a static project catalog.",
+      "maturity": "Existing site",
+      "repository": "https://github.com/SneppX/sneppxov",
+      "documentation": "https://sneppx.github.io/sneppxov/",
+      "evidence": "README.md and repository tree on main; reviewed 2026-12-18"
+    },
+    {
+      "name": "Brandings",
+      "slug": "Brandings",
+      "kind": "organization-resource",
+      "category": "Brand resources",
+      "description": "The SneppX brand asset and guidance repository. Asset approval status is governed by its catalog and brand guidelines.",
+      "maturity": "Maintained resource",
+      "repository": "https://github.com/SneppX/Brandings",
+      "documentation": "https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md",
+      "evidence": "Repository description and README.md on main; reviewed 2026-12-18"
+    },
+    {
+      "name": "SneppX organization defaults",
+      "slug": ".github",
+      "kind": "organization-resource",
+      "category": "Organization infrastructure",
+      "description": "Shared organization profile and community-health documents, including contribution, security, support, and sponsorship guidance.",
+      "maturity": "Maintained resource",
+      "repository": "https://github.com/SneppX/.github",
+      "documentation": "https://github.com/SneppX/.github",
+      "evidence": "README.md on main; reviewed 2026-12-18"
+    }
+  ]
+}
