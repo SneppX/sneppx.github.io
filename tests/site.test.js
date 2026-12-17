@@ -51,8 +51,8 @@ test("public repository catalog contains only valid public entry types", () => {
   assert.equal(catalog.schema_version, 1);
   assert.equal(catalog.organization, "SneppX");
   assert.match(catalog.policy, /Only public/i);
-  assert.equal(catalog.repositories.length, 6);
-  assert.equal(new Set(catalog.repositories.map((item) => item.slug)).size, 6);
+  assert.equal(catalog.repositories.length, 7);
+  assert.equal(new Set(catalog.repositories.map((item) => item.slug)).size, 7);
   for (const item of catalog.repositories) {
     assert.ok(["software", "organization-resource"].includes(item.kind));
     for (const field of ["name", "slug", "category", "description", "maturity", "repository", "documentation"]) {
@@ -64,6 +64,7 @@ test("public repository catalog contains only valid public entry types", () => {
     const detailDirectory = item.kind === "software" ? "projects" : "resources";
     assert.match(item.details, new RegExp("^https://sneppx\\.github\\.io/" + detailDirectory + "/[a-z0-9.-]+\\.html$"));
   }
+  assert.ok(catalog.repositories.some((item) => item.slug === "sneppx.github.io" && item.kind === "organization-resource"));
   assert.ok(!catalog.repositories.some((item) => /bashlit/i.test(item.name + " " + item.slug)));
 });
 

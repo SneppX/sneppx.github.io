@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Technical overview of the central SneppX organization website, its public repository catalog, static architecture, and publishing workflow.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>SneppX root website — SneppX organization resource</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../documentation.html">Documentation</a>
+          <a href="../about.html">About</a>
+          <a href="../contributing.html">Contributing</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> ORGANIZATION RESOURCE / CENTRAL WEBSITE</p>
+          <h1>SneppX root website<br><span>The public entry point to the organization.</span></h1>
+          <p class="project-detail-lede">The central SneppX organization website provides the public repository directory, technical project profiles, resource profiles, documentation index, and organization information at the root GitHub Pages domain.</p>
+          <div class="project-detail-meta">
+            <span><strong>Status</strong> Live website</span>
+            <span><strong>Implementation</strong> HTML · CSS · JavaScript · JSON</span>
+            <span><strong>Hosting</strong> GitHub Pages</span>
+          </div>
+          <div class="project-detail-actions">
+            <a href="https://github.com/SneppX/sneppx.github.io" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <a href="https://sneppx.github.io/" target="_blank" rel="noopener noreferrer">Live website ↗</a>
+            <a href="../projects.html">Public repository directory ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="role">
+              <p class="eyebrow">01 / ROLE</p><h2>The central organization entry point</h2>
+              <p>This repository owns the <code>sneppx.github.io</code> root website. It is separate from individual project documentation and provides a consistent starting point for visitors exploring SneppX software, documentation, and shared resources.</p>
+            </section>
+            <section class="project-detail-section" id="catalog">
+              <p class="eyebrow">02 / PUBLIC REPOSITORY CATALOG</p><h2>Seven public repositories, classified by purpose</h2>
+              <p>The reviewed catalog includes three software projects and four organization resources. It includes this website repository itself, along with SneppX-ALG, VSTodo, Skills for All AI, SneppXOV, Brandings, and the shared organization defaults repository.</p>
+              <p>Private repositories are excluded. Software projects and organization resources are labelled separately so shared infrastructure is not presented as a product.</p>
+            </section>
+            <section class="project-detail-section" id="architecture">
+              <p class="eyebrow">03 / ARCHITECTURE</p><h2>Static delivery with no runtime backend</h2>
+              <ul>
+                <li>HTML pages provide the homepage, repository directory, project profiles, resource profiles, and organization information.</li>
+                <li>CSS provides the design system, responsive layouts, and light/dark theme support.</li>
+                <li>Small JavaScript files handle navigation, theme selection, directory search, and filtering.</li>
+                <li><code>data/repositories.json</code> is loaded as a static catalog. The visitor's browser does not query GitHub for each page view.</li>
+                <li>There is no database or backend service.</li>
+              </ul>
+            </section>
+            <section class="project-detail-section" id="validation">
+              <p class="eyebrow">04 / VALIDATION AND PUBLISHING</p><h2>Test before publishing</h2>
+              <p>The Site validation workflow runs dependency-free Node.js tests for catalog structure, detail pages, local references, and safe directory rendering:</p>
+              <pre class="project-code"><code>node --test tests/*.test.js</code></pre>
+              <p>GitHub Pages builds and deploys the static site from the repository. The root site has an independent publishing lifecycle from project-specific documentation sites.</p>
+            </section>
+            <section class="project-detail-section" id="content">
+              <p class="eyebrow">05 / CONTENT AND BRANDING</p><h2>Verified claims and approved assets only</h2>
+              <p>Project information is reviewed against public repositories and their documentation. The site does not publish private repository information or invent team members, customers, endorsements, metrics, or product capabilities.</p>
+              <p>The Brandings repository currently records no approved organization logo or favicon. Until approval, the root website uses a text wordmark and no custom favicon.</p>
+            </section>
+            <section class="project-detail-section" id="preview">
+              <p class="eyebrow">06 / LOCAL PREVIEW</p><h2>Run the static site locally</h2>
+              <pre class="project-code"><code>python -m http.server 8000</code></pre>
+              <p>Open <code>http://localhost:8000</code> from the same machine.</p>
+            </section>
+          </div>
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Resource sections"><a href="#role">Role</a><a href="#catalog">Public catalog</a><a href="#architecture">Architecture</a><a href="#validation">Validation</a><a href="#content">Content policy</a><a href="#preview">Local preview</a></nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Resource links"><a href="https://github.com/SneppX/sneppx.github.io" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://sneppx.github.io/" target="_blank" rel="noopener noreferrer">Live website ↗</a><a href="https://github.com/SneppX/sneppx.github.io/blob/main/README.md" target="_blank" rel="noopener noreferrer">README ↗</a><a href="https://github.com/SneppX/sneppx.github.io/actions/workflows/validate.yml" target="_blank" rel="noopener noreferrer">Validation workflow ↗</a></nav>
+            <p>Content reviewed against the public repository README, current source, and live website on 18 December 2026.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>

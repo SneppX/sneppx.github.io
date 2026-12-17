@@ -75,6 +75,18 @@
       "documentation": "https://github.com/SneppX/.github",
       "evidence": "README.md on main; reviewed 2026-12-18",
       "details": "https://sneppx.github.io/resources/github.html"
+    },
+    {
+      "name": "SneppX root website",
+      "slug": "sneppx.github.io",
+      "kind": "organization-resource",
+      "category": "Central organization website",
+      "description": "The central SneppX organization website and searchable public repository directory, with project profiles, documentation index, organization information, and links to official source repositories.",
+      "maturity": "Live website",
+      "repository": "https://github.com/SneppX/sneppx.github.io",
+      "documentation": "https://sneppx.github.io/",
+      "details": "https://sneppx.github.io/resources/root-website.html",
+      "evidence": "Public repository README and published website; reviewed 2026-12-18"
     }
   ]
 }

@@ -1,39 +1,55 @@
 # SneppX — Organization website
 
-The canonical organization website for SneppX, published at [sneppx.github.io](https://sneppx.github.io/).
+The canonical organization website for SneppX, published at <https://sneppx.github.io/>.
 
-This repository is the root-domain site. It is separate from individual project documentation, including [SneppX-ALG documentation](https://sneppx.github.io/sneppx-alg/latest/).
+This repository is the central entry point for the public SneppX ecosystem. It provides a searchable directory of public organization repositories, evidence-based project and resource profiles, and links to project-owned documentation, releases, and contribution guidance. It is separate from individual project documentation.
 
-## Project principles
+## Content policy
 
-- Publish only information that can be verified from public source repositories or approved organization material.
-- Do not invent products, capabilities, people, customers, statistics, endorsements, or roadmap commitments.
-- Treat each upstream repository as the source of truth for its implementation, releases, license, and current status.
-- Keep the site static, fast, accessible, and maintainable.
-- Prefer native browser capabilities and small scripts over unnecessary frameworks or runtime services.
+- Include every public SneppX organization repository in the catalog, including this website repository itself.
 - Never expose private repository names, metadata, source, or activity.
+- Base project descriptions and usage guidance on public source repositories, READMEs, documentation, tests, and release records.
+- Distinguish software projects from organization resources.
+- Mark experimental or incomplete functionality accurately.
+- Do not invent products, capabilities, people, customers, statistics, endorsements, or roadmap commitments.
+- Treat each upstream repository as authoritative for its implementation, releases, license, and current status.
+- Use only approved brand assets. The Brandings repository currently has no approved organization logo or favicon; this site therefore uses a text wordmark and no custom favicon.
 
-## Repository structure
+## Architecture
 
-The site is being built incrementally. The intended structure is:
+The site is intentionally static and dependency-light:
+
+- HTML pages provide the homepage, public directory, project profiles, resource profiles, and organization information.
+- Custom CSS and small browser-side JavaScript provide the design system, theme selection, navigation, directory search, and filtering.
+- `data/repositories.json` is the reviewed public repository catalog.
+- No database, backend service, framework runtime, or per-visitor GitHub API request.
+- GitHub Pages provides public hosting.
+
+The directory currently contains seven public organization repositories: three software projects and four organization resources. The inventory is reviewed against GitHub's public organization repository list and source documentation.
+
+## Repository layout
 
 ```text
 .
-├── assets/          # Approved brand assets and site imagery
 ├── css/             # Site styles and design tokens
-├── data/            # Reviewed public project catalog
+├── data/            # Reviewed public repository catalog
 ├── js/              # Small browser-side interactions
-├── projects/        # Project-specific overview pages
-├── tests/           # Automated validation
+├── projects/        # Software project profiles
+├── resources/       # Organization resource profiles
+├── tests/           # Dependency-free Node.js validation
 ├── index.html       # Organization homepage
-└── README.md
+├── projects.html    # Searchable public repository directory
+├── about.html       # Organization overview
+├── documentation.html
+├── contributing.html
+├── contact.html
+├── technology.html
+└── updates.html
 ```
-
-Directories will be added when their contents are needed.
 
 ## Local preview
 
-The site is static. Once the initial site files are present, serve the repository root with:
+From the repository root:
 
 ```sh
 python -m http.server 8000
@@ -41,16 +57,20 @@ python -m http.server 8000
 
 Then open <http://localhost:8000/>.
 
+## Validation
+
+The root website uses dependency-free Node.js tests:
+
+```sh
+node --test tests/*.test.js
+```
+
+The Site validation workflow runs these tests on pushes and pull requests to `main`. GitHub Pages separately builds and deploys the static website.
+
 ## Publishing
 
-The intended host is GitHub Pages at the organization root domain. The repository currently remains private during development. GitHub Pages publication requires the repository and Pages configuration to support public access under the organization's GitHub plan and policy.
-
-Deployment automation will be introduced only after the site has a validated build and test process.
-
-## Content and contribution policy
-
-Project content must be checked against the upstream README, source, documentation, releases, and license. Unverified details must be omitted or explicitly marked as unavailable. Changes should be small, reviewable, and accompanied by relevant tests.
+The public site is hosted at <https://sneppx.github.io/> through GitHub Pages. The root website and each project's documentation deployment are independent; a failure in one project site should not change another project's release or documentation configuration.
 
 ## Brand assets
 
-Use the official assets from [SneppX/Brandings](https://github.com/SneppX/Brandings). Follow its [brand guidelines](https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md) and check asset approval status before treating an asset as an approved mark.
+Use the official source of truth at [SneppX/Brandings](https://github.com/SneppX/Brandings). Follow its [brand guidelines](https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md) and check [ASSET_CATALOG.md](https://github.com/SneppX/Brandings/blob/main/ASSET_CATALOG.md) before treating an asset as approved.
