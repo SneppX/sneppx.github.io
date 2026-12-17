@@ -142,3 +142,34 @@ test("directory distinguishes project profiles from resource details", () => {
   assert.match(script, /Resource details/);
   assert.match(script, /Documentation/);
 });
+
+
+test("organization pages have metadata, navigation, and valid local references", () => {
+  const pages = ["about.html", "documentation.html", "contributing.html", "contact.html", "technology.html", "updates.html"];
+  for (const filename of pages) {
+    const page = fs.readFileSync(path.join(root, filename), "utf8");
+    assert.match(page, /<html lang="en"/);
+    assert.match(page, /<title>/);
+    assert.match(page, /<main id="main">/);
+    for (const reference of [...page.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1])) {
+      if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(reference)) continue;
+      const target = path.resolve(root, decodeURIComponent(reference.split(/[?#]/, 1)[0]) || ".");
+      assert.ok(target === root || target.startsWith(root + path.sep), "reference escapes site root: " + reference);
+      assert.ok(fs.existsSync(target), filename + " has missing local reference: " + reference);
+    }
+  }
+});
+
+test("all detail pages link to organization navigation", () => {
+  const pages = [
+    "index.html", "projects.html",
+    "projects/sneppx-alg.html", "projects/vstodo.html", "projects/sfaa.html",
+    "resources/sneppxov.html", "resources/brandings.html", "resources/github.html"
+  ];
+  for (const filename of pages) {
+    const page = fs.readFileSync(path.join(root, filename), "utf8");
+    assert.ok(page.includes("documentation.html"), filename + " is missing documentation navigation");
+    assert.ok(page.includes("about.html"), filename + " is missing about navigation");
+    assert.ok(page.includes("contributing.html"), filename + " is missing contributing navigation");
+  }
+});
