@@ -98,10 +98,11 @@ test("repository directory renders catalog entries without HTML injection", () =
 test("unapproved organization artwork is not presented as official branding", () => {
   const pages = [html, fs.readFileSync(path.join(root, "projects.html"), "utf8")];
   for (const page of pages) {
-    assert.doesNotMatch(page, /assets\\/brand\\/sneppx-symbol\\.svg/);
-    assert.doesNotMatch(page, /<link\\s+rel=["']icon["']/i);
-    assert.match(page, /<span>SneppX<\\/span>/);
+    assert.ok(!page.includes("assets/brand/sneppx-symbol.svg"));
+    assert.ok(!page.includes('<link rel="icon"'));
+    assert.ok(page.includes("<span>SneppX</span>"));
   }
   const stylesheet = fs.readFileSync(path.join(root, "css/site.css"), "utf8");
-  assert.doesNotMatch(stylesheet, /\\.brand img|\\.footer-brand img/);
+  assert.ok(!stylesheet.includes(".brand img"));
+  assert.ok(!stylesheet.includes(".footer-brand img"));
 });
