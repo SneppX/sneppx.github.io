@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Technical overview, installation, SDK, CLI, MCP integration, quality standards, and current status for Skills for All AI.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>Skills for All AI — Project overview — SneppX</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> PROJECT / ENGINEERING KNOWLEDGE</p>
+          <h1>Skills for All AI<br><span>Reusable agent instructions and tooling.</span></h1>
+          <p class="project-detail-lede">An open catalog of reusable engineering skill definitions and specialist agent profiles, supported by an offline Python SDK, command-line interface, static catalog website, and read-only Model Context Protocol server.</p>
+          <div class="project-detail-meta">
+            <span><strong>Status</strong> Experimental</span>
+            <span><strong>Languages</strong> Python · Markdown · JSON</span>
+            <span><strong>Software license</strong> Apache-2.0</span>
+          </div>
+          <div class="project-detail-actions">
+            <a href="https://github.com/SneppX/SFAA" target="_blank" rel="noopener noreferrer">Source repository ↗</a>
+            <a href="https://sneppx.github.io/SFAA/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            <a href="https://github.com/SneppX/SFAA/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="overview">
+              <p class="eyebrow">01 / OVERVIEW</p>
+              <h2>What it provides</h2>
+              <p>Skills for All AI (SFAA) organizes reusable skill instructions and specialist-agent profiles in a public catalog. The repository includes the canonical skill and agent definitions, category metadata, machine-readable schemas, evaluation cases, an offline Python SDK, CLI, static website, and a read-only MCP server.</p>
+              <p>The catalog is an instruction and discovery resource. The CLI retrieves and exports instructions; it does not execute agents or grant permissions on the host. The MCP server exposes catalog information through read-only operations.</p>
+            </section>
+
+            <section class="project-detail-section" id="install">
+              <p class="eyebrow">02 / INSTALLATION</p>
+              <h2>Install the Python package</h2>
+              <p>Python 3.10 or newer is required for the base package:</p>
+              <pre class="project-code"><code>python -m pip install sfaa</code></pre>
+              <p>For the optional MCP server, use Python 3.11 or newer:</p>
+              <pre class="project-code"><code>python -m pip install "sfaa[mcp]"
+sfaa mcp serve</code></pre>
+              <p>The project also publishes a container image:</p>
+              <pre class="project-code"><code>docker pull ghcr.io/sneppx/sfaa:latest
+docker run --rm ghcr.io/sneppx/sfaa:latest --version</code></pre>
+              <p>Follow the official installation guide for platform requirements and configuration details.</p>
+            </section>
+
+            <section class="project-detail-section" id="sdk">
+              <p class="eyebrow">03 / PYTHON SDK</p>
+              <h2>Search the local catalog</h2>
+              <p>The README documents a small SDK entry point for searching skill definitions:</p>
+              <pre class="project-code"><code>from sfaa import SFAA
+
+catalog = SFAA()
+for entry in catalog.skills.search("reverse engineering", limit=10):
+    print(entry.id, entry.name)</code></pre>
+              <p>The SDK is designed for offline catalog access after installation; it does not run the instructions it returns.</p>
+            </section>
+
+            <section class="project-detail-section" id="cli">
+              <p class="eyebrow">04 / COMMAND LINE</p>
+              <h2>Inspect and export entries</h2>
+              <p>The CLI supports catalog discovery, filtering, statistics, detail inspection, export, updates, and diagnostics. Examples from the upstream README:</p>
+              <pre class="project-code"><code>sfaa --version
+sfaa list skills --category cybersecurity
+sfaa search agents "malware analysis"
+sfaa categories
+sfaa stats
+sfaa list skills --json
+sfaa show skill &lt;skill-id&gt;
+sfaa export skill binary-static-analysis --output ./agent-context
+sfaa doctor</code></pre>
+              <p>Exports provide instruction files and context for a compatible host. Host execution, model selection, and tool permissions remain the responsibility of the consuming environment.</p>
+            </section>
+
+            <section class="project-detail-section" id="quality">
+              <p class="eyebrow">05 / QUALITY AND EVALUATION</p>
+              <h2>Catalog presence is not proof of performance</h2>
+              <p>Static validation checks structure and metadata. It does not establish that a skill or agent performs well on a real task. SFAA keeps entries experimental until representative task evaluations and human review justify promotion.</p>
+              <p>The repository's quality policy calls for evaluations to record the target host, model version, tool configuration, rubric, evidence, limitations, and human review. Security-related content is intended for authorized testing, defensive engineering, controlled research, and responsible disclosure.</p>
+            </section>
+
+            <section class="project-detail-section" id="layout">
+              <p class="eyebrow">06 / REPOSITORY STRUCTURE</p>
+              <h2>Where the project components live</h2>
+              <ul>
+                <li><strong>skills/ and agents/:</strong> canonical skill definitions and specialist-agent definitions.</li>
+                <li><strong>sfaa/:</strong> public Python SDK, CLI, MCP server, and updater.</li>
+                <li><strong>catalog/ and schemas/:</strong> category taxonomy, metadata, and machine-readable schemas.</li>
+                <li><strong>evaluations/:</strong> evaluation cases and results.</li>
+                <li><strong>integrations/:</strong> host integration notes and adapters.</li>
+                <li><strong>website/ and docs/:</strong> static catalog site, architecture, authoring, and usage documentation.</li>
+                <li><strong>tests/:</strong> automated validation and test coverage.</li>
+              </ul>
+            </section>
+
+            <section class="project-detail-section" id="license">
+              <p class="eyebrow">07 / LICENSING</p>
+              <h2>Separate terms for software and content</h2>
+              <p>Original software and tooling use Apache-2.0. Original written skill and agent content uses CC BY 4.0 unless a file states otherwise. Third-party material retains its original license and attribution.</p>
+              <p>Review the repository's licensing guidance before redistributing catalog content, software, or third-party material.</p>
+            </section>
+          </div>
+
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Project page sections">
+              <a href="#overview">Overview</a>
+              <a href="#install">Installation</a>
+              <a href="#sdk">Python SDK</a>
+              <a href="#cli">Command line</a>
+              <a href="#quality">Quality and evaluation</a>
+              <a href="#layout">Repository structure</a>
+              <a href="#license">Licensing</a>
+            </nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Project resources">
+              <a href="https://github.com/SneppX/SFAA" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+              <a href="https://sneppx.github.io/SFAA/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
+              <a href="https://sneppx.github.io/SFAA/catalog.html" target="_blank" rel="noopener noreferrer">Searchable catalog ↗</a>
+              <a href="https://sneppx.github.io/SFAA/install.html" target="_blank" rel="noopener noreferrer">Installation guide ↗</a>
+              <a href="https://github.com/SneppX/SFAA/releases" target="_blank" rel="noopener noreferrer">Release history ↗</a>
+              <a href="https://github.com/SneppX/SFAA/blob/main/docs/licensing.md" target="_blank" rel="noopener noreferrer">Licensing guidance ↗</a>
+            </nav>
+            <p>Content reviewed against the upstream README and linked project documentation on 18 December 2026. Catalog contents and counts can change; consult the live catalog for current entries.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>
