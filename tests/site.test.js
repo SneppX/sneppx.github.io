@@ -36,7 +36,7 @@ test("all local HTML references resolve inside the repository", () => {
 test("site stylesheet and browser script exist", () => {
   assert.ok(fs.statSync(path.join(root, "css/site.css")).size > 0);
   assert.ok(fs.statSync(path.join(root, "js/site.js")).size > 0);
-  assert.ok(fs.statSync(path.join(root, "assets/brand/sneppx-symbol.svg")).size > 0);
+  assert.ok(fs.statSync(path.join(root, "css/site.css")).size > 0);
 });
 
 test("browser script contains no remote runtime dependency", () => {
@@ -92,4 +92,16 @@ test("repository directory renders catalog entries without HTML injection", () =
   assert.doesNotMatch(script, /\.innerHTML\s*=/);
   assert.match(script, /noopener noreferrer/);
   assert.match(script, /response\.ok/);
+});
+
+
+test("unapproved organization artwork is not presented as official branding", () => {
+  const pages = [html, fs.readFileSync(path.join(root, "projects.html"), "utf8")];
+  for (const page of pages) {
+    assert.doesNotMatch(page, /assets\\/brand\\/sneppx-symbol\\.svg/);
+    assert.doesNotMatch(page, /<link\\s+rel=["']icon["']/i);
+    assert.match(page, /<span>SneppX<\\/span>/);
+  }
+  const stylesheet = fs.readFileSync(path.join(root, "css/site.css"), "utf8");
+  assert.doesNotMatch(stylesheet, /\\.brand img|\\.footer-brand img/);
 });
