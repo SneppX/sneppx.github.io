@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse the public software projects and organization resources maintained by SneppX.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="icon" href="assets/brand/sneppx-symbol.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <title>Projects and resources — SneppX</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="SneppX home"><img src="assets/brand/sneppx-symbol.svg" alt="" width="34" height="34"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="./">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="./#engineering">Engineering</a><a href="./#resources">Resources</a><a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="directory-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> SNEPPX / PUBLIC INDEX</p>
+          <h1>Projects and<br><span>organization resources.</span></h1>
+          <p class="directory-intro">A searchable index of public repositories. Software projects are listed separately from the shared resources that support the organization.</p>
+          <p class="directory-note">Private repositories are intentionally excluded. Repository pages are the authoritative source for current status, code, releases, and contribution instructions.</p>
+        </div>
+      </section>
+      <section class="section directory-section" aria-labelledby="directory-title">
+        <div class="container">
+          <div class="directory-toolbar">
+            <div>
+              <p class="eyebrow">REPOSITORY DIRECTORY</p>
+              <h2 id="directory-title">Browse the public work.</h2>
+            </div>
+            <div class="directory-controls">
+              <label class="visually-hidden" for="project-search">Search repositories</label>
+              <input id="project-search" type="search" placeholder="Search by name, topic, or description" autocomplete="off">
+              <label class="visually-hidden" for="project-kind">Filter repository type</label>
+              <select id="project-kind">
+                <option value="all">All repositories</option>
+                <option value="software">Software</option>
+                <option value="organization-resource">Organization resources</option>
+              </select>
+            </div>
+          </div>
+          <p class="directory-count" id="directory-count" aria-live="polite">Loading public repositories…</p>
+          <div class="directory-grid" id="repository-list" aria-describedby="directory-count"></div>
+          <p class="directory-empty" id="directory-empty" hidden>No repositories match this search. Try another term or filter.</p>
+          <p class="directory-error" id="directory-error" role="alert" hidden>The repository directory could not be loaded. Check your connection and reload this page.</p>
+          <p class="section-footnote">Catalog source: public SneppX organization repositories, reviewed 18 December 2026. This static catalog is updated with the website source; it does not query GitHub at runtime.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="./"><img src="assets/brand/sneppx-symbol.svg" alt="" width="28" height="28"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="js/site.js" defer></script>
+    <script src="js/projects.js" defer></script>
+  </body>
+</html>

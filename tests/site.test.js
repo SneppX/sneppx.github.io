@@ -45,3 +45,50 @@ test("browser script contains no remote runtime dependency", () => {
   assert.match(script, /aria-expanded/);
   assert.match(script, /prefers-color-scheme|dataset\.theme|setTheme/);
 });
+
+
+test("public repository catalog contains only valid public entry types", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/repositories.json"), "utf8"));
+  assert.equal(catalog.schema_version, 1);
+  assert.equal(catalog.organization, "SneppX");
+  assert.match(catalog.policy, /Only public/i);
+  assert.equal(catalog.repositories.length, 6);
+  assert.equal(new Set(catalog.repositories.map((item) => item.slug)).size, 6);
+  for (const item of catalog.repositories) {
+    assert.ok(["software", "organization-resource"].includes(item.kind));
+    for (const field of ["name", "slug", "category", "description", "maturity", "repository", "documentation"]) {
+      assert.equal(typeof item[field], "string", item.slug + " missing " + field);
+      assert.ok(item[field].length > 0, item.slug + " empty " + field);
+    }
+    assert.match(item.repository, /^https:\/\/github\.com\/SneppX\//);
+    assert.match(item.documentation, /^https:\/\//);
+  }
+  assert.ok(!catalog.repositories.some((item) => /bashlit/i.test(item.name + " " + item.slug)));
+});
+
+test("repository directory has accessible controls and local assets", () => {
+  const page = fs.readFileSync(path.join(root, "projects.html"), "utf8");
+  assert.match(page, /<html lang="en"/);
+  assert.match(page, /<main id="main">/);
+  assert.match(page, /id="project-search"/);
+  assert.match(page, /id="project-kind"/);
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /role="alert"/);
+  assert.match(page, /js\/projects\.js/);
+  assert.match(page, /data\/repositories\.json/);
+  for (const reference of [...page.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1])) {
+    if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(reference)) continue;
+    const target = path.resolve(root, decodeURIComponent(reference.split(/[?#]/, 1)[0]) || ".");
+    assert.ok(target === root || target.startsWith(root + path.sep), "reference escapes site root: " + reference);
+    assert.ok(fs.existsSync(target), "missing local reference: " + reference);
+  }
+});
+
+test("repository directory renders catalog entries without HTML injection", () => {
+  const script = fs.readFileSync(path.join(root, "js/projects.js"), "utf8");
+  assert.match(script, /textContent/);
+  assert.match(script, /replaceChildren/);
+  assert.doesNotMatch(script, /\.innerHTML\s*=/);
+  assert.match(script, /noopener noreferrer/);
+  assert.match(script, /response\.ok/);
+});
