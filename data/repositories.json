@@ -13,6 +13,7 @@
       "maturity": "Alpha",
       "repository": "https://github.com/SneppX/sneppx-alg",
       "documentation": "https://sneppx.github.io/sneppx-alg/latest/",
+      "details": "https://sneppx.github.io/projects/sneppx-alg.html",
       "evidence": "README.md on main; reviewed 2026-12-18"
     },
     {
@@ -24,6 +25,7 @@
       "maturity": "In development",
       "repository": "https://github.com/SneppX/vstodo",
       "documentation": "https://sneppx.github.io/vstodo/docs.html",
+      "details": "https://sneppx.github.io/projects/vstodo.html",
       "evidence": "README.md on main; reviewed 2026-12-18"
     },
     {
@@ -35,6 +37,7 @@
       "maturity": "Experimental",
       "repository": "https://github.com/SneppX/SFAA",
       "documentation": "https://sneppx.github.io/SFAA/",
+      "details": "https://sneppx.github.io/projects/sfaa.html",
       "evidence": "README.md on main; reviewed 2026-12-18"
     },
     {
