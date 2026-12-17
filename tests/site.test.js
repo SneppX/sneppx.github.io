@@ -61,6 +61,11 @@ test("public repository catalog contains only valid public entry types", () => {
     }
     assert.match(item.repository, /^https:\/\/github\.com\/SneppX\//);
     assert.match(item.documentation, /^https:\/\//);
+    if (item.kind === "software") {
+      assert.match(item.details, /^https:\/\/sneppx\.github\.io\/projects\/[a-z0-9-]+\.html$/);
+    } else {
+      assert.equal(item.details, undefined);
+    }
   }
   assert.ok(!catalog.repositories.some((item) => /bashlit/i.test(item.name + " " + item.slug)));
 });
@@ -113,7 +118,7 @@ test("software catalog entries resolve to evidence-based project pages", () => {
   assert.equal(software.length, 3);
   for (const item of software) {
     const pathname = new URL(item.details).pathname;
-    const pagePath = path.join(root, pathname.replace(/^\\/+/, ""));
+    const pagePath = path.join(root, pathname.replace(/^\/+/, ""));
     assert.ok(fs.existsSync(pagePath), item.slug + " detail page is missing");
     const page = fs.readFileSync(pagePath, "utf8");
     assert.match(page, /<html lang="en"/);
@@ -124,7 +129,7 @@ test("software catalog entries resolve to evidence-based project pages", () => {
     assert.ok(!page.includes("assets/brand/sneppx-symbol.svg"));
     assert.ok(!page.includes('<link rel="icon"'));
 
-    const references = [...page.matchAll(/\\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+    const references = [...page.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
     for (const reference of references) {
       if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(reference)) continue;
       const target = path.resolve(path.dirname(pagePath), decodeURIComponent(reference.split(/[?#]/, 1)[0]) || ".");
@@ -136,7 +141,7 @@ test("software catalog entries resolve to evidence-based project pages", () => {
 
 test("directory links project overviews separately from documentation", () => {
   const script = fs.readFileSync(path.join(root, "js/projects.js"), "utf8");
-  assert.match(script, /repository\\.details/);
+  assert.match(script, /repository\.details/);
   assert.match(script, /Project overview/);
   assert.match(script, /Documentation/);
 });
