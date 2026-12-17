@@ -36,7 +36,6 @@ test("all local HTML references resolve inside the repository", () => {
 test("site stylesheet and browser script exist", () => {
   assert.ok(fs.statSync(path.join(root, "css/site.css")).size > 0);
   assert.ok(fs.statSync(path.join(root, "js/site.js")).size > 0);
-  assert.ok(fs.statSync(path.join(root, "css/site.css")).size > 0);
 });
 
 test("browser script contains no remote runtime dependency", () => {
@@ -105,4 +104,39 @@ test("unapproved organization artwork is not presented as official branding", ()
   const stylesheet = fs.readFileSync(path.join(root, "css/site.css"), "utf8");
   assert.ok(!stylesheet.includes(".brand img"));
   assert.ok(!stylesheet.includes(".footer-brand img"));
+});
+
+
+test("software catalog entries resolve to evidence-based project pages", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/repositories.json"), "utf8"));
+  const software = catalog.repositories.filter((item) => item.kind === "software");
+  assert.equal(software.length, 3);
+  for (const item of software) {
+    const pathname = new URL(item.details).pathname;
+    const pagePath = path.join(root, pathname.replace(/^\\/+/, ""));
+    assert.ok(fs.existsSync(pagePath), item.slug + " detail page is missing");
+    const page = fs.readFileSync(pagePath, "utf8");
+    assert.match(page, /<html lang="en"/);
+    assert.match(page, /<main id="main">/);
+    assert.ok(page.includes(item.name), item.slug + " page does not identify the project");
+    assert.ok(page.includes(item.repository), item.slug + " page is missing its source link");
+    assert.ok(page.includes(item.documentation), item.slug + " page is missing its documentation link");
+    assert.ok(!page.includes("assets/brand/sneppx-symbol.svg"));
+    assert.ok(!page.includes('<link rel="icon"'));
+
+    const references = [...page.matchAll(/\\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+    for (const reference of references) {
+      if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(reference)) continue;
+      const target = path.resolve(path.dirname(pagePath), decodeURIComponent(reference.split(/[?#]/, 1)[0]) || ".");
+      assert.ok(target === root || target.startsWith(root + path.sep), "reference escapes site root: " + reference);
+      assert.ok(fs.existsSync(target), item.slug + " has missing local reference: " + reference);
+    }
+  }
+});
+
+test("directory links project overviews separately from documentation", () => {
+  const script = fs.readFileSync(path.join(root, "js/projects.js"), "utf8");
+  assert.match(script, /repository\\.details/);
+  assert.match(script, /Project overview/);
+  assert.match(script, /Documentation/);
 });
