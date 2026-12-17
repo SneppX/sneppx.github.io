@@ -67,8 +67,9 @@
             </section>
             <section class="project-detail-section" id="validation">
               <p class="eyebrow">04 / VALIDATION AND PUBLISHING</p><h2>Test before publishing</h2>
-              <p>The Site validation workflow runs dependency-free Node.js tests for catalog structure, detail pages, local references, and safe directory rendering:</p>
-              <pre class="project-code"><code>node --test tests/*.test.js</code></pre>
+              <p>The Site validation workflow runs dependency-free Node.js tests for catalog structure, detail pages, local references, and safe directory rendering. It also compares the catalog against GitHub's live public organization repository list so a newly public repository cannot be silently omitted.</p>
+              <pre class="project-code"><code>node --test tests/*.test.js
+node scripts/verify-public-catalog.js</code></pre>
               <p>GitHub Pages builds and deploys the static site from the repository. The root site has an independent publishing lifecycle from project-specific documentation sites.</p>
             </section>
             <section class="project-detail-section" id="content">

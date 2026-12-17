@@ -2,6 +2,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { comparePublicRepositories } = require("../scripts/verify-public-catalog");
 
 const root = path.resolve(__dirname, "..");
 const htmlPath = path.join(root, "index.html");
@@ -173,4 +174,37 @@ test("all detail pages link to organization navigation", () => {
     assert.ok(page.includes("about.html"), filename + " is missing about navigation");
     assert.ok(page.includes("contributing.html"), filename + " is missing contributing navigation");
   }
+});
+
+
+test("public inventory verifier detects missing, stale, duplicate, and invalid entries", () => {
+  const catalog = {
+    repositories: [
+      { slug: "alpha", repository: "https://github.com/SneppX/alpha" },
+      { slug: "beta", repository: "https://github.com/SneppX/beta" }
+    ]
+  };
+  const matching = comparePublicRepositories(catalog, [
+    { full_name: "SneppX/alpha" },
+    { full_name: "SneppX/beta" }
+  ]);
+  assert.deepEqual(matching, { missing: [], stale: [], duplicates: [], invalid: [] });
+
+  const mismatch = comparePublicRepositories({
+    repositories: [
+      { slug: "alpha", repository: "https://github.com/SneppX/alpha" },
+      { slug: "alpha-copy", repository: "https://github.com/SneppX/alpha" },
+      { slug: "stale", repository: "https://github.com/SneppX/stale" },
+      { slug: "invalid", repository: "https://example.com/not-a-repository" }
+    ]
+  }, [
+    { full_name: "SneppX/alpha" },
+    { full_name: "SneppX/new-public-repo" }
+  ]);
+  assert.deepEqual(mismatch, {
+    missing: ["sneppx/new-public-repo"],
+    stale: ["sneppx/stale"],
+    duplicates: ["sneppx/alpha"],
+    invalid: ["invalid"]
+  });
 });

@@ -30,3 +30,8 @@ jobs:
 
       - name: Run dependency-free tests
         run: node --test tests/*.test.js
+
+      - name: Verify catalog against public organization repositories
+        run: node scripts/verify-public-catalog.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

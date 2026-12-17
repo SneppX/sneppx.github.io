@@ -21,7 +21,7 @@ The site is intentionally static and dependency-light:
 
 - HTML pages provide the homepage, public directory, project profiles, resource profiles, and organization information.
 - Custom CSS and small browser-side JavaScript provide the design system, theme selection, navigation, directory search, and filtering.
-- `data/repositories.json` is the reviewed public repository catalog.
+- `data/repositories.json` is the reviewed public repository catalog. CI compares it against the live public organization repository inventory and fails when a public repository is missing, stale, duplicated, or malformed.
 - No database, backend service, framework runtime, or per-visitor GitHub API request.
 - GitHub Pages provides public hosting.
 
@@ -65,7 +65,7 @@ The root website uses dependency-free Node.js tests:
 node --test tests/*.test.js
 ```
 
-The Site validation workflow runs these tests on pushes and pull requests to `main`. GitHub Pages separately builds and deploys the static website.
+The Site validation workflow runs these tests and verifies public repository catalog coverage on pushes and pull requests to `main`. It uses Node.js built-ins and the GitHub REST API; no additional package dependency is required. GitHub Pages separately builds and deploys the static website.
 
 ## Publishing
 
