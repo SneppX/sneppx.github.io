@@ -55,7 +55,7 @@
     }
     const detailsUrl = safeLink(repository.details);
     if (detailsUrl) {
-      const details = element("a", "", "Project overview");
+      const details = element("a", "", repository.kind === "software" ? "Project overview" : "Resource details");
       details.href = detailsUrl;
       details.target = "_blank";
       details.rel = "noopener noreferrer";

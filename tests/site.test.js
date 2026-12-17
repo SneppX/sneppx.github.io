@@ -61,11 +61,8 @@ test("public repository catalog contains only valid public entry types", () => {
     }
     assert.match(item.repository, /^https:\/\/github\.com\/SneppX\//);
     assert.match(item.documentation, /^https:\/\//);
-    if (item.kind === "software") {
-      assert.match(item.details, /^https:\/\/sneppx\.github\.io\/projects\/[a-z0-9-]+\.html$/);
-    } else {
-      assert.equal(item.details, undefined);
-    }
+    const detailDirectory = item.kind === "software" ? "projects" : "resources";
+    assert.match(item.details, new RegExp("^https://sneppx\\.github\\.io/" + detailDirectory + "/[a-z0-9.-]+\\.html$"));
   }
   assert.ok(!catalog.repositories.some((item) => /bashlit/i.test(item.name + " " + item.slug)));
 });
@@ -112,20 +109,19 @@ test("unapproved organization artwork is not presented as official branding", ()
 });
 
 
-test("software catalog entries resolve to evidence-based project pages", () => {
+test("every public repository resolves to an evidence-based detail page", () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "data/repositories.json"), "utf8"));
-  const software = catalog.repositories.filter((item) => item.kind === "software");
-  assert.equal(software.length, 3);
-  for (const item of software) {
+  assert.equal(catalog.repositories.length, 6);
+  for (const item of catalog.repositories) {
     const pathname = new URL(item.details).pathname;
     const pagePath = path.join(root, pathname.replace(/^\/+/, ""));
     assert.ok(fs.existsSync(pagePath), item.slug + " detail page is missing");
     const page = fs.readFileSync(pagePath, "utf8");
     assert.match(page, /<html lang="en"/);
     assert.match(page, /<main id="main">/);
-    assert.ok(page.includes(item.name), item.slug + " page does not identify the project");
+    assert.ok(page.includes(item.name), item.slug + " page does not identify the repository");
     assert.ok(page.includes(item.repository), item.slug + " page is missing its source link");
-    assert.ok(page.includes(item.documentation), item.slug + " page is missing its documentation link");
+    assert.ok(page.includes(item.documentation), item.slug + " page is missing its primary information link");
     assert.ok(!page.includes("assets/brand/sneppx-symbol.svg"));
     assert.ok(!page.includes('<link rel="icon"'));
 
@@ -139,9 +135,10 @@ test("software catalog entries resolve to evidence-based project pages", () => {
   }
 });
 
-test("directory links project overviews separately from documentation", () => {
+test("directory distinguishes project profiles from resource details", () => {
   const script = fs.readFileSync(path.join(root, "js/projects.js"), "utf8");
   assert.match(script, /repository\.details/);
   assert.match(script, /Project overview/);
+  assert.match(script, /Resource details/);
   assert.match(script, /Documentation/);
 });

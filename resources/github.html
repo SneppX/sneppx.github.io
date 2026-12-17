@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The SneppX organization defaults repository provides the public organization profile, shared community-health documents, and reusable workflow definitions for project repositories.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>SneppX organization defaults — SneppX organization resource</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> ORGANIZATION RESOURCE / SHARED INFRASTRUCTURE</p>
+          <h1>SneppX organization defaults<br><span>Shared profile, community standards, and reusable workflows.</span></h1>
+          <p class="project-detail-lede">The SneppX organization defaults repository provides the public organization profile, shared community-health documents, and reusable workflow definitions for project repositories.</p>
+          <div class="project-detail-meta"><span><strong>Role</strong> Organization infrastructure</span><span><strong>Contents</strong> Markdown · YAML</span><span><strong>Status</strong> Maintained resource</span></div>
+          <div class="project-detail-actions"><a href="https://github.com/SneppX/.github" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">Organization profile ↗</a></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="role">
+              <p class="eyebrow">01 / ROLE</p>
+              <h2>Shared organization defaults</h2>
+              <p>This repository contains the public SneppX organization profile and community-health documents. GitHub displays <code>profile/README.md</code> on the organization page. Supported community-health files can act as defaults when an individual project repository does not provide its own version.</p>
+            </section>
+            <section class="project-detail-section" id="policies">
+              <p class="eyebrow">02 / COMMUNITY GUIDANCE</p>
+              <h2>Common policy documents</h2>
+              <ul>
+                <li>Code of Conduct</li>
+                <li>Contributing guidelines</li>
+                <li>Security policy</li>
+                <li>Support guidance</li>
+                <li>Sponsoring information</li>
+              </ul>
+              <p>Project repositories may provide their own policy files when project-specific instructions are needed. The organization defaults are fallbacks, not a substitute for project-level requirements.</p>
+            </section>
+            <section class="project-detail-section" id="workflows">
+              <p class="eyebrow">03 / REUSABLE WORKFLOWS</p>
+              <h2>Explicitly call shared automation</h2>
+              <p>GitHub does not automatically inherit ordinary Actions workflows from an organization's <code>.github</code> repository. A project must call a reusable workflow explicitly from its own workflow file.</p>
+              <p>The README identifies reusable workflows for linting, secret scanning, and license checks. Example:</p>
+              <pre class="project-code"><code>jobs:
+  secret-scan:
+    uses: SneppX/.github/.github/workflows/secret-scan.yml@main</code></pre>
+              <p>The caller's permissions must allow <code>contents: read</code>. Private repositories also need the repository's Actions access settings configured to permit reuse.</p>
+            </section>
+            <section class="project-detail-section" id="audit">
+              <p class="eyebrow">04 / ORGANIZATION AUDIT</p>
+              <h2>Cross-repository audit workflow</h2>
+              <p>The <code>sneppx-audit</code> workflow runs on pushes and pull requests to <code>main</code>, by manual dispatch, and on a weekly Monday schedule at 07:00 UTC. It checks out other SneppX repositories, runs CTM metrics through <code>tools/sneppx_audit.py</code>, and uploads a report artifact retained for 30 days.</p>
+              <p>This automation lives in the organization defaults repository. It does not imply that every project repository inherits the same workflows.</p>
+            </section>
+          </div>
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Resource sections"><a href="#role">Role</a><a href="#policies">Community guidance</a><a href="#workflows">Reusable workflows</a><a href="#audit">Organization audit</a></nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Resource links"><a href="https://github.com/SneppX/.github" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/SneppX/.github/blob/main/profile/README.md" target="_blank" rel="noopener noreferrer">Organization profile ↗</a><a href="https://github.com/SneppX/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing ↗</a><a href="https://github.com/SneppX/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy ↗</a><a href="https://github.com/SneppX/.github/tree/main/.github/workflows" target="_blank" rel="noopener noreferrer">Workflow definitions ↗</a></nav>
+            <p>Content reviewed against the upstream README on 18 December 2026. Workflow availability and permissions must be checked in the source repository.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>

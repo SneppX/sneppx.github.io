@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A public SneppX website that brings together project repositories, project-specific documentation, developer resources, contribution guidance, and links to upstream commit history and releases.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>SneppXOV — SneppX organization resource</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> ORGANIZATION RESOURCE / EXISTING WEBSITE</p>
+          <h1>SneppXOV<br><span>The existing organization portal.</span></h1>
+          <p class="project-detail-lede">A public SneppX website that brings together project repositories, project-specific documentation, developer resources, contribution guidance, and links to upstream commit history and releases.</p>
+          <div class="project-detail-meta"><span><strong>Role</strong> Existing organization portal</span><span><strong>Implementation</strong> HTML · CSS · JavaScript</span><span><strong>License</strong> MIT</span></div>
+          <div class="project-detail-actions"><a href="https://github.com/SneppX/sneppxov" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a href="https://sneppx.github.io/sneppxov/" target="_blank" rel="noopener noreferrer">Live website ↗</a></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="role">
+              <p class="eyebrow">01 / ROLE</p>
+              <h2>An existing organization portal</h2>
+              <p>SneppXOV is the pre-existing public website for the SneppX organization. It collects public project repositories, project-specific documentation, developer resources, contribution guidance, and links to upstream commit history and releases.</p>
+              <p>The root website at <code>sneppx.github.io</code> has a separate role: it is the central organization entry point and public repository directory. SneppXOV remains an independently maintained portal; its content should be reviewed before anything is migrated or duplicated.</p>
+            </section>
+            <section class="project-detail-section" id="implementation">
+              <p class="eyebrow">02 / IMPLEMENTATION</p>
+              <h2>Static, dependency-light frontend</h2>
+              <p>The repository uses plain HTML, CSS, and JavaScript. Its README states that it does not require a frontend framework, remote font service, analytics service, or paid runtime.</p>
+              <ul>
+                <li>Theme preference is stored locally in the browser.</li>
+                <li>Site search uses a local page index.</li>
+                <li>The updates page reads public GitHub commit and release records and caches them in the browser for up to 15 minutes.</li>
+              </ul>
+            </section>
+            <section class="project-detail-section" id="preview">
+              <p class="eyebrow">03 / LOCAL PREVIEW</p>
+              <h2>Run the static site locally</h2>
+              <p>From the repository root, start Python's built-in HTTP server and open the local address:</p>
+              <pre class="project-code"><code>python -m http.server 8000</code></pre>
+              <p>Open <code>http://localhost:8000</code> in a browser. No package installation is required for this basic preview.</p>
+            </section>
+            <section class="project-detail-section" id="quality">
+              <p class="eyebrow">04 / QUALITY CHECKS</p>
+              <h2>Validation and browser tests</h2>
+              <p>The repository documents dependency-free Node tests, catalog validation, Prettier checks, Ruff checks, and a Playwright browser smoke suite with axe-core accessibility checks.</p>
+              <pre class="project-code"><code>node --test tests/*.test.js
+python scripts/validate_catalog.py --core ../sneppx-alg
+ruff check scripts
+ruff format --check scripts</code></pre>
+              <p>The catalog validator expects the SneppX-ALG checkout at the sibling path shown above. The full browser suite additionally requires Playwright, axe-core, Chromium, and a local HTTP server on port 4173.</p>
+            </section>
+            <section class="project-detail-section" id="maintenance">
+              <p class="eyebrow">05 / MAINTENANCE</p>
+              <h2>Keep project claims tied to source</h2>
+              <p>The repository's README explicitly requires project descriptions and links to be checked against upstream repositories. It also prohibits unsupported metrics, claims, screenshots, and release information. Treat each upstream project repository as authoritative for implementation status.</p>
+            </section>
+            <section class="project-detail-section" id="license">
+              <p class="eyebrow">06 / LICENSING</p>
+              <h2>MIT License</h2>
+              <p>The SneppXOV repository declares MIT. Consult its license file for the complete terms.</p>
+            </section>
+          </div>
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Resource sections"><a href="#role">Role</a><a href="#implementation">Implementation</a><a href="#preview">Local preview</a><a href="#quality">Quality checks</a><a href="#maintenance">Maintenance</a><a href="#license">Licensing</a></nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Resource links"><a href="https://github.com/SneppX/sneppxov" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://sneppx.github.io/sneppxov/" target="_blank" rel="noopener noreferrer">Live website ↗</a><a href="https://github.com/SneppX/sneppxov/blob/main/README.md" target="_blank" rel="noopener noreferrer">README ↗</a></nav>
+            <p>Content reviewed against the upstream README on 18 December 2026. The live portal and repository remain authoritative for current content.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>

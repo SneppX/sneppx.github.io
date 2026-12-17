@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The SneppX source of truth for brand identity guidance, asset provenance, approval status, and permitted usage across organization properties.">
+    <meta name="theme-color" content="#101114">
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="../css/site.css">
+    <title>Brandings — SneppX organization resource</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="SneppX home"><span>SneppX</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="../projects.html">Projects</a>
+          <a href="../#engineering">Engineering</a>
+          <a href="../#resources">Resources</a>
+          <a href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Change color theme">Theme: System</button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-detail-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> ORGANIZATION RESOURCE / BRAND GOVERNANCE</p>
+          <h1>Brandings<br><span>Brand identity and asset governance.</span></h1>
+          <p class="project-detail-lede">The SneppX source of truth for brand identity guidance, asset provenance, approval status, and permitted usage across organization properties.</p>
+          <div class="project-detail-meta"><span><strong>Role</strong> Brand resource repository</span><span><strong>Approval status</strong> No official artwork registered</span></div>
+          <div class="project-detail-actions"><a href="https://github.com/SneppX/Brandings" target="_blank" rel="noopener noreferrer">Source repository ↗</a><a href="https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md" target="_blank" rel="noopener noreferrer">Brand guidelines ↗</a></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container project-detail-layout">
+          <div class="project-detail-content">
+            <section class="project-detail-section" id="role">
+              <p class="eyebrow">01 / ROLE</p>
+              <h2>The authority for brand approval</h2>
+              <p>Brandings stores the visual identity guidance and assets used across SneppX products, websites, documentation, social channels, presentations, and community materials. It is an asset and governance repository, not a product source-code repository.</p>
+              <p>The README and brand guidelines state that only assets explicitly reviewed and approved may be treated as official. Drafts and proposals are not official brand assets.</p>
+            </section>
+            <section class="project-detail-section" id="status">
+              <p class="eyebrow">02 / CURRENT APPROVAL STATUS</p>
+              <h2>No approved organization artwork</h2>
+              <p>The asset catalog reviewed on 18 December 2026 records zero approved logos and wordmarks, zero approved icons and favicons, and zero approved color definitions or typefaces. It lists five draft logo references, two draft icon/favicon references, and two draft social/community graphics.</p>
+              <p>Consequently, the SneppX root website uses a text-only wordmark and does not declare a custom favicon. This avoids presenting draft artwork as an approved organization identity.</p>
+            </section>
+            <section class="project-detail-section" id="guidance">
+              <p class="eyebrow">03 / USAGE RULES</p>
+              <h2>Check approval before using an asset</h2>
+              <ul>
+                <li>Check <code>ASSET_CATALOG.md</code> and the asset metadata for an explicit <strong>approved</strong> status.</li>
+                <li>Do not infer approval from the fact that a file exists or is already used by a project.</li>
+                <li>When an approved vector master exists, use it as the canonical source and create raster exports from that master.</li>
+                <li>Preserve aspect ratio and geometry; follow documented clear-space, size, and contrast rules.</li>
+                <li>Record source, license, attribution, export dimensions, and intended usage.</li>
+              </ul>
+              <p>The guidelines explicitly say not to guess clear-space or minimum-size values before they are recorded with an approved asset.</p>
+            </section>
+            <section class="project-detail-section" id="contribute">
+              <p class="eyebrow">04 / CONTRIBUTING</p>
+              <h2>Submit traceable source assets</h2>
+              <p>Before adding or changing artwork, read the repository's contribution guidance. An asset change must include its source file, exported variants where relevant, catalog entry, and license/attribution details. Approval requires maintainer review and an approved catalog entry.</p>
+            </section>
+          </div>
+          <aside class="project-detail-aside">
+            <h2>ON THIS PAGE</h2>
+            <nav aria-label="Resource sections"><a href="#role">Role</a><a href="#status">Approval status</a><a href="#guidance">Usage rules</a><a href="#contribute">Contributing</a></nav>
+            <h2>PRIMARY SOURCES</h2>
+            <nav aria-label="Resource links"><a href="https://github.com/SneppX/Brandings" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md" target="_blank" rel="noopener noreferrer">Brand guidelines ↗</a><a href="https://github.com/SneppX/Brandings/blob/main/ASSET_CATALOG.md" target="_blank" rel="noopener noreferrer">Asset catalog ↗</a><a href="https://github.com/SneppX/Brandings/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribution guidance ↗</a></nav>
+            <p>Approval counts and usage rules are based on the published asset catalog and brand guidelines reviewed on 18 December 2026. Re-check the source catalog before using any asset.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="footer-brand" href="../"><span>SneppX</span></a>
+        <p>Software, systems, and engineering work. Inspect the source. Read the limitations. Verify the details.</p>
+        <a class="footer-github" href="https://github.com/SneppX" target="_blank" rel="noopener noreferrer">GitHub organization ↗</a>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="year">2026</span> SneppX</span><span>Independent software engineering</span></div>
+    </footer>
+    <script src="../js/site.js" defer></script>
+  </body>
+</html>

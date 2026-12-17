@@ -49,7 +49,8 @@
       "maturity": "Existing site",
       "repository": "https://github.com/SneppX/sneppxov",
       "documentation": "https://sneppx.github.io/sneppxov/",
-      "evidence": "README.md and repository tree on main; reviewed 2026-12-18"
+      "evidence": "README.md and repository tree on main; reviewed 2026-12-18",
+      "details": "https://sneppx.github.io/resources/sneppxov.html"
     },
     {
       "name": "Brandings",
@@ -60,7 +61,8 @@
       "maturity": "Maintained resource",
       "repository": "https://github.com/SneppX/Brandings",
       "documentation": "https://github.com/SneppX/Brandings/blob/main/BRAND_GUIDELINES.md",
-      "evidence": "Repository description and README.md on main; reviewed 2026-12-18"
+      "evidence": "Repository description and README.md on main; reviewed 2026-12-18",
+      "details": "https://sneppx.github.io/resources/brandings.html"
     },
     {
       "name": "SneppX organization defaults",
@@ -71,7 +73,8 @@
       "maturity": "Maintained resource",
       "repository": "https://github.com/SneppX/.github",
       "documentation": "https://github.com/SneppX/.github",
-      "evidence": "README.md on main; reviewed 2026-12-18"
+      "evidence": "README.md on main; reviewed 2026-12-18",
+      "details": "https://sneppx.github.io/resources/github.html"
     }
   ]
 }
