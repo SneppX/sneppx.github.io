@@ -78,7 +78,6 @@ button { font: inherit; }
 .header-inner { min-height: 76px; display: flex; align-items: center; gap: 2rem; }
 .brand, .footer-brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); text-decoration: none; font-weight: 760; letter-spacing: -.035em; }
 .brand { font-size: 1.12rem; }
-.brand img, .footer-brand img { display: block; width: 34px; height: 34px; object-fit: contain; }
 .primary-nav { display: flex; align-items: center; gap: clamp(1rem, 2.3vw, 2rem); margin-left: auto; }
 .primary-nav a { color: var(--muted); text-decoration: none; font-size: .86rem; font-weight: 570; transition: color .18s ease; }
 .primary-nav a:hover { color: var(--text); }
@@ -162,7 +161,6 @@ button { font: inherit; }
 
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer-top { display: grid; grid-template-columns: auto minmax(200px, 1fr) auto; gap: 2rem; align-items: center; padding-block: 2.2rem; }
-.footer-brand img { width: 28px; height: 28px; }
 .footer-top p { max-width: 520px; margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.7; }
 .footer-github { color: var(--text); font-size: .78rem; font-weight: 650; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); color: var(--subtle); font-size: .68rem; }
@@ -182,7 +180,6 @@ button { font: inherit; }
 }
 @media (max-width: 600px) {
   .header-inner { min-height: 68px; }
-  .brand img { width: 30px; height: 30px; }
   .hero-grid { padding-block: 5rem 3.5rem; }
   .hero h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
   .hero-lede { margin-top: 1.4rem; font-size: 1rem; }
@@ -196,17 +193,6 @@ button { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* The official white-only symbol can be inverted without changing its geometry. */
-:root[data-theme="light"] .brand img,
-:root[data-theme="light"] .footer-brand img {
-  filter: invert(1);
-}
-@media (prefers-color-scheme: light) {
-  :root[data-theme="system"] .brand img,
-  :root[data-theme="system"] .footer-brand img {
-    filter: invert(1);
-  }
-}
 
 
 /* Public repository directory */
