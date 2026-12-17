@@ -75,7 +75,8 @@ test("repository directory has accessible controls and local assets", () => {
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /role="alert"/);
   assert.match(page, /js\/projects\.js/);
-  assert.match(page, /data\/repositories\.json/);
+  const directoryScript = fs.readFileSync(path.join(root, "js/projects.js"), "utf8");
+  assert.match(directoryScript, /data\/repositories\.json/);
   for (const reference of [...page.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1])) {
     if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(reference)) continue;
     const target = path.resolve(root, decodeURIComponent(reference.split(/[?#]/, 1)[0]) || ".");
